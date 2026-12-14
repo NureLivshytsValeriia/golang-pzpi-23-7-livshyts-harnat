@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Hotel Management System</h1>
+        <p>Інформаційна система управління готелем</p>
+    </header>
+
+    <main>
+        <h2>Панель керування</h2>
+<section class="statistics">
+    <div class="card">
+        <h3>Гості</h3>
+        <p>{{.Guests}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Усього номерів</h3>
+        <p>{{.Rooms}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Вільні номери</h3>
+        <p>{{.AvailableRooms}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Зайняті номери</h3>
+        <p>{{.OccupiedRooms}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Усього бронювань</h3>
+        <p>{{.Bookings}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Підтверджені бронювання</h3>
+        <p>{{.ConfirmedBookings}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Скасовані бронювання</h3>
+        <p>{{.CancelledBookings}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Найпопулярніший тип номера</h3>
+        <p>{{.PopularRoomType}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Загальний дохід</h3>
+        <p>{{printf "%.2f" .Revenue}} грн</p>
+    </div>
+</section>
+
+        <section class="menu">
+            <h2>Розділи системи</h2>
+            <div class="menu-grid">
+                <a href="/guests">Гості</a>
+                <a href="/rooms">Номери</a>
+                <a href="/bookings">Бронювання</a>
+                <a href="/employees">Працівники</a>
+                <a href="/payments">Платежі</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hotel Management System © 2026</p>
+    </footer>
+</body>
+</html>

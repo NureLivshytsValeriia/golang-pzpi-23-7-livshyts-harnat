@@ -1,0 +1,105 @@
+ 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платежі</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>Платежі</h1>
+    <p>Управління оплатою проживання</p>
+</header>
+
+<main>
+    <a href="/" class="back-link">← На головну</a>
+
+    <h2>Додати платіж</h2>
+
+    <form class="guest-form" action="/payments/add" method="POST">
+        <select name="booking_id" required>
+            <option value="">Оберіть бронювання</option>
+            {{range .Bookings}}
+            <option value="{{.ID}}">
+                №{{.ID}} — {{.GuestName}} (номер {{.RoomNumber}})
+            </option>
+            {{end}}
+        </select>
+
+        <input type="number" name="amount" placeholder="Сума, грн"
+               min="0.01" step="0.01" required>
+
+        <input type="date" name="payment_date" required>
+
+        <select name="payment_method" required>
+            <option value="">Спосіб оплати</option>
+            <option value="Готівка">Готівка</option>
+            <option value="Картка">Банківська картка</option>
+            <option value="Переказ">Банківський переказ</option>
+        </select>
+
+        <select name="status" required>
+            <option value="pending">Очікує оплати</option>
+            <option value="paid">Оплачено</option>
+            <option value="refunded">Повернено</option>
+        </select>
+
+        <button type="submit">Додати платіж</button>
+    </form>
+
+    <h2>Список платежів</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Бронювання</th>
+                <th>Гість</th>
+                <th>Сума</th>
+                <th>Дата</th>
+                <th>Спосіб оплати</th>
+                <th>Статус</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{range .Payments}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.BookingID}}</td>
+                <td>{{.GuestName}}</td>
+                <td>{{printf "%.2f" .Amount}} грн</td>
+                <td>{{.PaymentDate}}</td>
+                <td>{{.PaymentMethod}}</td>
+                <td>
+                    {{if eq .Status "paid"}}Оплачено
+                    {{else if eq .Status "pending"}}Очікує оплати
+                    {{else}}Повернено{{end}}
+                </td>
+                <td>
+                    <a href="/payments/edit?id={{.ID}}">Редагувати</a>
+
+                    <form action="/payments/delete" method="POST"
+                          style="display:inline">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="8">Платежів поки немає</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</main>
+
+<footer>
+    <p>Hotel Management System © 2026</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування бронювання</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Редагування бронювання</h1>
+    <p>Зміна інформації про бронювання</p>
+</header>
+
+<main>
+    <form action="/bookings/edit?id={{.Booking.ID}}" method="POST" class="guest-form">
+
+        <select name="guest_id" required>
+            {{range .Guests}}
+            <option value="{{.ID}}" {{if eq .ID $.Booking.GuestID}}selected{{end}}>
+                {{.FullName}}
+            </option>
+            {{end}}
+        </select>
+
+        <select name="room_id" required>
+            {{range .Rooms}}
+            <option value="{{.ID}}" {{if eq .ID $.Booking.RoomID}}selected{{end}}>
+                {{.Number}} ({{.Type}})
+            </option>
+            {{end}}
+        </select>
+
+        <select name="employee_id">
+            <option value="" {{if eq .Booking.EmployeeID 0}}selected{{end}}>
+                Не вказаний
+            </option>
+            {{range .Employees}}
+            <option value="{{.ID}}" {{if eq .ID $.Booking.EmployeeID}}selected{{end}}>
+                {{.FullName}}
+            </option>
+            {{end}}
+        </select>
+
+        <label>Дата заїзду:</label>
+        <input type="date" name="check_in_date"
+               value="{{.Booking.CheckIn}}" required>
+
+        <label>Дата виїзду:</label>
+        <input type="date" name="check_out_date"
+               value="{{.Booking.CheckOut}}" required>
+
+        <select name="status">
+            <option value="pending" {{if eq .Booking.Status "pending"}}selected{{end}}>Очікує підтвердження</option>
+            <option value="confirmed" {{if eq .Booking.Status "confirmed"}}selected{{end}}>Підтверджено</option>
+            <option value="cancelled" {{if eq .Booking.Status "cancelled"}}selected{{end}}>Скасовано</option>
+            <option value="completed" {{if eq .Booking.Status "completed"}}selected{{end}}>Завершено</option>
+        </select>
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+
+    <a href="/bookings" class="back-link">← Повернутися до списку</a>
+</main>
+
+</body>
+</html>

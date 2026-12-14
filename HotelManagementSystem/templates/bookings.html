@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронювання номерів</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Бронювання номерів</h1>
+    <p>Управління бронюваннями готелю</p>
+</header>
+
+<main>
+    <a href="/" class="back-link">← На головну</a>
+
+    <h2>Додати бронювання</h2>
+
+    <form action="/bookings/add" method="POST" class="guest-form">
+
+        <select name="guest_id" required>
+            <option value="">Оберіть гостя</option>
+            {{range .Guests}}
+            <option value="{{.ID}}">{{.FullName}}</option>
+            {{end}}
+        </select>
+
+        <select name="room_id" required>
+            <option value="">Оберіть номер</option>
+            {{range .Rooms}}
+            <option value="{{.ID}}">{{.Number}} ({{.Type}})</option>
+            {{end}}
+        </select>
+
+        <select name="employee_id">
+            <option value="">Співробітник не вказаний</option>
+            {{range .Employees}}
+            <option value="{{.ID}}">{{.FullName}}</option>
+            {{end}}
+        </select>
+
+        <label>Дата заїзду:</label>
+        <input type="date" name="check_in_date" required>
+
+        <label>Дата виїзду:</label>
+        <input type="date" name="check_out_date" required>
+
+        <select name="status">
+            <option value="pending">Очікує підтвердження</option>
+            <option value="confirmed">Підтверджено</option>
+            <option value="cancelled">Скасовано</option>
+            <option value="completed">Завершено</option>
+        </select>
+
+        <button type="submit">Додати</button>
+    </form>
+
+    <h2>Список бронювань</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Гість</th>
+            <th>Номер</th>
+            <th>Співробітник</th>
+            <th>Заїзд</th>
+            <th>Виїзд</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+
+        {{range .Bookings}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.GuestName}}</td>
+            <td>{{.RoomNumber}}</td>
+            <td>{{if .EmployeeName}}{{.EmployeeName}}{{else}}Не вказаний{{end}}</td>
+            <td>{{.CheckIn}}</td>
+            <td>{{.CheckOut}}</td>
+            <td>
+                {{if eq .Status "pending"}}Очікує підтвердження
+                {{else if eq .Status "confirmed"}}Підтверджено
+                {{else if eq .Status "cancelled"}}Скасовано
+                {{else}}Завершено
+                {{end}}
+            </td>
+            <td>
+                <a href="/bookings/edit?id={{.ID}}">Редагувати</a>
+
+                <form action="/bookings/delete" method="POST"
+                      style="display:inline"
+                      onsubmit="return confirm('Ви впевнені, що хочете видалити бронювання?')">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="8">Бронювань поки немає</td>
+        </tr>
+        {{end}}
+    </table>
+</main>
+
+</body>
+</html>

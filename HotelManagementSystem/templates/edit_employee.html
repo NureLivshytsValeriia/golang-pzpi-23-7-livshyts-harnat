@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування співробітника</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Редагування співробітника</h1>
+    <p>Зміна інформації про співробітника</p>
+</header>
+
+<main>
+    <form action="/employees/edit?id={{.ID}}" method="POST" class="guest-form">
+        <input type="text" name="full_name"
+               value="{{.FullName}}" placeholder="ПІБ" required>
+
+        <input type="text" name="position"
+               value="{{.Position}}" placeholder="Посада" required>
+
+        <input type="text" name="phone"
+               value="{{.Phone}}" placeholder="Телефон">
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+
+    <a href="/employees" class="back-link">← Повернутися до списку</a>
+</main>
+
+</body>
+</html>

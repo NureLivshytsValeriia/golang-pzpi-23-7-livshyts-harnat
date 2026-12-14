@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування номера</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Редагування номера</h1>
+    <p>Зміна інформації про номер готелю</p>
+</header>
+
+<main>
+    <form action="/rooms/edit?id={{.ID}}" method="POST" class="guest-form">
+        <input type="text" name="room_number"
+               value="{{.Number}}" placeholder="Номер кімнати" required>
+
+        <input type="text" name="room_type"
+               value="{{.Type}}" placeholder="Тип номера" required>
+
+        <input type="number" name="price_per_night"
+               value="{{.PricePerNight}}" min="0.01" step="0.01"
+               placeholder="Ціна за ніч" required>
+
+        <select name="status" required>
+            <option value="available" {{if eq .Status "available"}}selected{{end}}>Вільний</option>
+            <option value="occupied" {{if eq .Status "occupied"}}selected{{end}}>Зайнятий</option>
+            <option value="maintenance" {{if eq .Status "maintenance"}}selected{{end}}>На обслуговуванні</option>
+        </select>
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+
+    <a href="/rooms" class="back-link">← Повернутися до списку номерів</a>
+</main>
+
+</body>
+</html>

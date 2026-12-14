@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редагування платежу</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Редагування платежу</h1>
+        <p>Зміна інформації про оплату</p>
+    </header>
+
+    <main>
+        <a href="/payments" class="back-link">← До платежів</a>
+
+        <h2>Платіж №{{.Payment.ID}}</h2>
+
+        <form class="guest-form"
+              action="/payments/edit?id={{.Payment.ID}}" method="POST">
+
+            <select name="booking_id" required>
+                {{range .Bookings}}
+                <option value="{{.ID}}" {{if eq .ID $.Payment.BookingID}}selected{{end}}>
+                    №{{.ID}} — {{.GuestName}} (номер {{.RoomNumber}})
+                </option>
+                {{end}}
+            </select>
+
+            <input type="number" name="amount"
+                   value="{{.Payment.Amount}}"
+                   min="0.01" step="0.01" required>
+
+            <input type="date" name="payment_date"
+                   value="{{.Payment.PaymentDate}}" required>
+
+            <select name="payment_method" required>
+                <option value="Готівка" {{if eq .Payment.PaymentMethod "Готівка"}}selected{{end}}>Готівка</option>
+                <option value="Картка" {{if eq .Payment.PaymentMethod "Картка"}}selected{{end}}>Банківська картка</option>
+                <option value="Переказ" {{if eq .Payment.PaymentMethod "Переказ"}}selected{{end}}>Банківський переказ</option>
+            </select>
+
+            <select name="status" required>
+                <option value="pending" {{if eq .Payment.Status "pending"}}selected{{end}}>Очікує оплати</option>
+                <option value="paid" {{if eq .Payment.Status "paid"}}selected{{end}}>Оплачено</option>
+                <option value="refunded" {{if eq .Payment.Status "refunded"}}selected{{end}}>Повернено</option>
+            </select>
+
+            <button type="submit">Зберегти зміни</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>Hotel Management System © 2026</p>
+    </footer>
+</body>
+</html>

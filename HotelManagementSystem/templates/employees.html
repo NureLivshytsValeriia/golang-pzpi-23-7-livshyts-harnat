@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Співробітники готелю</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Співробітники готелю</h1>
+    <p>Управління інформацією про співробітників</p>
+</header>
+
+<main>
+    <a href="/" class="back-link">← На головну</a>
+
+    <h2>Додати співробітника</h2>
+
+    <form action="/employees/add" method="POST" class="guest-form">
+        <input type="text" name="full_name" placeholder="ПІБ" required>
+        <input type="text" name="position" placeholder="Посада" required>
+        <input type="text" name="phone" placeholder="Телефон">
+        <button type="submit">Додати</button>
+    </form>
+
+    <h2>Список співробітників</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ПІБ</th>
+            <th>Посада</th>
+            <th>Телефон</th>
+            <th>Дії</th>
+        </tr>
+
+        {{range .}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.FullName}}</td>
+            <td>{{.Position}}</td>
+            <td>{{.Phone}}</td>
+            <td>
+                <a href="/employees/edit?id={{.ID}}">Редагувати</a>
+
+                <form action="/employees/delete" method="POST"
+                      style="display:inline"
+                      onsubmit="return confirm('Ви впевнені, що хочете видалити співробітника?')">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="5">Співробітників поки немає</td>
+        </tr>
+        {{end}}
+    </table>
+</main>
+
+</body>
+</html>

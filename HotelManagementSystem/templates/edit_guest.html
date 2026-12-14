@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування гостя</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>Редагування гостя</h1>
+</header>
+
+<main>
+    <a href="/guests" class="back-link">← Назад до списку гостей</a>
+
+    <form action="/guests/edit?id={{.ID}}" method="POST" class="guest-form">
+        <input type="text" name="full_name"
+               value="{{.FullName}}" placeholder="ПІБ гостя" required>
+
+        <input type="text" name="phone"
+               value="{{.Phone}}" placeholder="Телефон">
+
+        <input type="email" name="email"
+               value="{{.Email}}" placeholder="Email">
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+</main>
+</body>
+</html>

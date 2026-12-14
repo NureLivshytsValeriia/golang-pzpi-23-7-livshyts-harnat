@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Гості готелю</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Гості готелю</h1>
+    <p>Управління інформацією про гостей</p>
+</header>
+
+<main>
+    <a href="/" class="back-link">← На головну</a>
+
+    <h2>Додати гостя</h2>
+
+    <form action="/guests/add" method="POST" class="guest-form">
+        <input type="text" name="full_name" placeholder="ПІБ гостя" required>
+        <input type="text" name="phone" placeholder="Телефон">
+        <input type="email" name="email" placeholder="Email">
+        <button type="submit">Додати</button>
+    </form>
+
+    <h2>Список гостей</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ПІБ</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Дії</th>
+        </tr>
+
+        {{range .}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.FullName}}</td>
+            <td>{{.Phone}}</td>
+            <td>{{.Email}}</td>
+            <td>
+                <a href="/guests/edit?id={{.ID}}">Редагувати</a>
+
+                <form action="/guests/delete" method="POST" style="display:inline">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="5">Гостей поки немає</td>
+        </tr>
+        {{end}}
+    </table>
+</main>
+
+</body>
+</html>
